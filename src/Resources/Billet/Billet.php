@@ -36,7 +36,7 @@ class Billet extends Api implements ConsumesBilletEndpoints
 
     public function generatePdf(string $billetNumber): ProcessedResponse
     {
-        $endpoint = $this->getEndpoint($this->baseUrl.$this->resolveEndpoint(Endpoints::GET_BILLET_PDF, ['nossoNumero' => $billetNumber]));
+        $endpoint = $this->getEndpoint($this->baseUrl.$this->resolveEndpoint(Endpoints::GET_BILLET_PDF, ['codigoSolicitacao' => $billetNumber]));
 
         throw_if(!$this->checkOauthToken()->isValidToken(),
             InterbankingException::tokenNotLoaded()
@@ -51,11 +51,11 @@ class Billet extends Api implements ConsumesBilletEndpoints
     /**
      * @throws \Throwable
      */
-    public function all(): ProcessedResponse
+    public function all(array $_params): ProcessedResponse
     {
-
         $endpoint = $this->getEndpoint($this->baseUrl.$this->resolveEndpoint(Endpoints::GET_BILLET));
-
+        $endpoint .= "?". http_build_query($_params);
+        
         throw_if(!$this->checkOauthToken()->isValidToken(),
             InterbankingException::tokenNotLoaded()
         );
@@ -68,7 +68,7 @@ class Billet extends Api implements ConsumesBilletEndpoints
      */
     public function get(string $billetNumber): ProcessedResponse
     {
-        $endpoint = $this->getEndpoint($this->baseUrl.$this->resolveEndpoint(Endpoints::GET_BILLET_DETAIL, ['nossoNumero' => $billetNumber]));
+        $endpoint = $this->getEndpoint($this->baseUrl.$this->resolveEndpoint(Endpoints::GET_BILLET_DETAIL, ['codigoSolicitacao' => $billetNumber]));
 
         throw_if(!$this->checkOauthToken()->isValidToken(),
             InterbankingException::tokenNotLoaded()

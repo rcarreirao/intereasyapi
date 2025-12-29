@@ -20,14 +20,14 @@ class Endpoints implements ResolveEndpoints
 
     public array $endpoints = [
         self::OAUTH_TOKEN_PATH      => '/oauth/v2/token',
-        self::POST_BILLET           => '/cobranca/v2/boletos',
-        self::GET_BILLET            => '/cobranca/v2/boletos',
-        self::GET_BILLET_DETAIL     => '/cobranca/v2/boletos/{nossoNumero}',
-        self::GET_BILLET_PDF        => '/cobranca/v2/boletos/{nossoNumero}/pdf',
-        self::POST_BILLET_CANCEL    => '/cobranca/v2/boletos/{nossoNumero}/cancelar',
-        self::PUT_WEBHOOK           => '/cobranca/v2/boletos/webhook',
-        self::GET_WEBHOOK           => '/cobranca/v2/boletos/webhook',
-        self::DELETE_WEBHOOK        => '/cobranca/v2/boletos/webhook',
+        self::POST_BILLET           => '/cobranca/v3/cobrancas',
+        self::GET_BILLET            => '/cobranca/v3/cobrancas',
+        self::GET_BILLET_DETAIL     => '/cobranca/v3/cobrancas/{codigoSolicitacao}',
+        self::GET_BILLET_PDF        => '/cobranca/v3/cobrancas/{codigoSolicitacao}/pdf',
+        self::POST_BILLET_CANCEL    => '/cobranca/v3/cobrancas/{codigoSolicitacao}/cancelar',
+        self::PUT_WEBHOOK           => '/cobranca/v3/cobrancas/webhook',
+        self::GET_WEBHOOK           => '/cobranca/v3/cobrancas/webhook',
+        self::DELETE_WEBHOOK        => '/cobranca/v3/cobrancas/webhook',
     ];
 
     public function setEndpoint(string $key, string $value): void

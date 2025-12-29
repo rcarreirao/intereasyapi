@@ -102,14 +102,16 @@ class PayloadBilletArrear
     }
 
     public function toArray(): array{
-        return [
-            "codigoMora"    => $this->getArrearCode(),
-            "data"          => $this->getDate(),
-            "taxa"          => number_format($this->getTax(), 2),
-            "valorMora"     => number_format($this->getValue(), 2),
-            "valor"         => number_format($this->getValue(), 2)
-        ];
+        if($this->getArrearCode() == BilletArrearEnum::DAILY_VALUE){
+            return [
+                "codigo"    => $this->getArrearCode(),
+                "valor"         => number_format($this->getValue(), 2)
+            ];
+        }else{
+            return [
+                "codigo"    => $this->getArrearCode(),
+                "taxa"          => number_format($this->getTax(), 2)
+            ];
+        }
     }
-
-    
 }

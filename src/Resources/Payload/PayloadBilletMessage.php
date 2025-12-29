@@ -118,11 +118,11 @@ class PayloadBilletMessage
 
     public function toArray(): array{
         return [
-            "line1"     => $this->getLine1(),
-            "line2"     => $this->getLine2(),
-            "line3"     => $this->getLine3(),
-            "line4"     => $this->getLine4(),
-            "line5"     => $this->getLine5(),
+            "linha1"     => $this->getLine1(),
+            "linha2"     => $this->getLine2(),
+            "linha3"     => $this->getLine3(),
+            "linha4"     => $this->getLine4(),
+            "linha5"     => $this->getLine5(),
         ];
     }
 }

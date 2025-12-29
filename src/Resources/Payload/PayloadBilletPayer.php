@@ -294,19 +294,19 @@ class PayloadBilletPayer
 
     public function toArray(): array{
         return [
+            "email"         => $this->getEmail(),
+            "ddd"           => $this->getPhoneCode(),
+            "telefone"      => $this->getPhone(),
+            "numero"        => $this->getNumber(),
+            "complemento"   => $this->getComplement(),
             "cpfCnpj"       => $this->getCpfCnpj(),
             "tipoPessoa"    => $this->getPersonType(),
             "nome"          => $this->getName(),
             "endereco"      => $this->getAddress(),
-            "numero"        => $this->getNumber(),
-            "complemento"   => $this->getComplement(),
             "bairro"        => $this->getDistrict(),
             "cidade"        => $this->getCity(),
             "uf"            => $this->getState(),
             "cep"           => $this->getPostalCode(),
-            "email"         => $this->getEmail(),
-            "ddd"           => $this->getPhoneCode(),
-            "telefone"      => $this->getPhone(),
         ];
     }
 }

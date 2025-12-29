@@ -11,11 +11,10 @@ class PayloadBillet
     protected string $dueDate       = '';
     protected string $issuanceDate       = '';
     protected int $numDaysToCancel  = 0;
+    protected array $paymentMethods  = [\Rcarreirao\Intereasyapi\Enums\BilletPaymentMethodsEnum::PAYMENT_METHOD_BILLET,\Rcarreirao\Intereasyapi\Enums\BilletPaymentMethodsEnum::PAYMENT_METHOD_PIX];
     protected ?PayloadBilletPayer $billetPayer      = null;
     protected ?PayloadBilletMessage $billetMessage  = null;
-    protected ?PayloadBilletDiscount $billetDiscount1= null;
-    protected ?PayloadBilletDiscount $billetDiscount2= null;
-    protected ?PayloadBilletDiscount $billetDiscount3= null;
+    protected ?PayloadBilletDiscount $billetDiscount= null;
     protected ?PayloadBilletPenalty $billetPenalty  = null;
     protected ?PayloadBilletArrear $billetArrear    = null;
     protected ?PayloadBilletPayee $billetPayee      = null;
@@ -32,8 +31,9 @@ class PayloadBillet
             'seuNumero'         => $this->yourNumber,
             'valorNominal'      => $this->nominalValue,
             'dataVencimento'    => $this->dueDate,
-            'dataEmissao'       => $this->issuanceDate,
-            'numDiasAgenda'     => $this->numDaysToCancel
+            // 'dataEmissao'       => $this->issuanceDate,
+            'numDiasAgenda'     => $this->numDaysToCancel,
+            'formasRecebimento' => $this->paymentMethods
         ];
         if($this->getBilletPayer() != null){
             $_payload['pagador']    = $this->getBilletPayer()->toArray();
@@ -41,14 +41,8 @@ class PayloadBillet
         if($this->getBilletMessage() != null){
             $_payload['mensagem']    = $this->getBilletMessage()->toArray();
         }
-        if($this->getBilletDiscount1() != null){
-            $_payload['desconto1']    = $this->getBilletDiscount1()->toArray();
-        }
-        if($this->getBilletDiscount2() != null){
-            $_payload['desconto2']    = $this->getBilletDiscount2()->toArray();
-        }
-        if($this->getBilletDiscount3() != null){
-            $_payload['desconto3']    = $this->getBilletDiscount3()->toArray();
+        if($this->getBilletDiscount() != null){
+            $_payload['desconto']    = $this->getBilletDiscount()->toArray();
         }
         if($this->getBilletPenalty() != null){
             $_payload['multa']      = $this->getBilletPenalty()->toArray();
@@ -103,61 +97,21 @@ class PayloadBillet
     }
 
     /**
-     * Get the value of billetDiscount1
+     * Get the value of billetDiscount
      */ 
-    public function getBilletDiscount1()
+    public function getBilletDiscount()
     {
-        return $this->billetDiscount1;
+        return $this->billetDiscount;
     }
 
     /**
-     * Set the value of billetDiscount1
+     * Set the value of billetDiscount
      *
      * @return  self
      */ 
-    public function setBilletDiscount1($billetDiscount1)
+    public function setBilletDiscount($billetDiscount)
     {
-        $this->billetDiscount1 = $billetDiscount1;
-
-        return $this;
-    }
-
-    /**
-     * Get the value of billetDiscount2
-     */ 
-    public function getBilletDiscount2()
-    {
-        return $this->billetDiscount2;
-    }
-
-    /**
-     * Set the value of billetDiscount2
-     *
-     * @return  self
-     */ 
-    public function setBilletDiscount2($billetDiscount2)
-    {
-        $this->billetDiscount2 = $billetDiscount2;
-
-        return $this;
-    }
-
-    /**
-     * Get the value of billetDiscount3
-     */ 
-    public function getBilletDiscount3()
-    {
-        return $this->billetDiscount3;
-    }
-
-    /**
-     * Set the value of billetDiscount3
-     *
-     * @return  self
-     */ 
-    public function setBilletDiscount3($billetDiscount3)
-    {
-        $this->billetDiscount3 = $billetDiscount3;
+        $this->billetDiscount = $billetDiscount;
 
         return $this;
     }

@@ -9,9 +9,8 @@ class PayloadBilletDiscount
 {
 
     protected string $discountCode;
-    protected string $date;
     protected string $tax;
-    protected string $value;
+    protected int $daysToDue;
    
     /**
      * Get the value of discountCode
@@ -29,26 +28,6 @@ class PayloadBilletDiscount
     public function setDiscountCode($discountCode)
     {
         $this->discountCode = $discountCode;
-
-        return $this;
-    }
-
-    /**
-     * Get the value of date
-     */ 
-    public function getDate()
-    {
-        return $this->date;
-    }
-
-    /**
-     * Set the value of date
-     *
-     * @return  self
-     */ 
-    public function setDate($date)
-    {
-        $this->date = $date;
 
         return $this;
     }
@@ -73,22 +52,22 @@ class PayloadBilletDiscount
         return $this;
     }
 
-    /**
-     * Get the value of value
+     /**
+     * Get the value of daysToDue
      */ 
-    public function getValue()
+    public function getDaysToDue()
     {
-        return $this->value;
+        return $this->daysToDue;
     }
 
     /**
-     * Set the value of value
+     * Set the value of daysToDue
      *
      * @return  self
      */ 
-    public function setValue($value)
+    public function setDaysToDue($daysToDue)
     {
-        $this->value = $value;
+        $this->daysToDue = $daysToDue;
 
         return $this;
     }
@@ -97,16 +76,17 @@ class PayloadBilletDiscount
         if($this->getDiscountCode() == ""){ throw ValidationException::fieldRequired("discount.discountCode");}
         if(!in_array($this->getDiscountCode(), BilletDiscountEnum::toArray())){throw ValidationException::invalidFieldValue("discount.discountCode");}
         if($this->getTax() == ""){ throw ValidationException::fieldRequired("discount.tax");}
-        if($this->getValue() == ""){ throw ValidationException::fieldRequired("discount.value");}
+        if($this->getDaysToDue() == ""){ throw ValidationException::fieldRequired("discount.daysToDue");}
         return true;
     }
 
     public function toArray(): array{
         return [
-            "codigoDesconto"=> $this->getDiscountCode(),
-            "data"          => $this->getDate(),
             "taxa"          => $this->getTax(),
-            "valor"         => $this->getValue()
+            "codigo"        => $this->getDiscountCode(),
+            "quantidadeDias"=> $this->getDaysToDue()
         ];
     }
+
+   
 }

@@ -7,7 +7,7 @@ use Rcarreirao\Intereasyapi\Resources\Payload\PayloadBillet;
 interface ConsumesBilletEndpoints extends ConsumesApi
 {
 
-    public function all();
+    public function all(array $_params);
 
     public function create(PayloadBillet $payloadBillet);
 
