@@ -11,7 +11,7 @@ class PayloadBillet
     protected string $dueDate       = '';
     protected string $issuanceDate       = '';
     protected int $numDaysToCancel  = 0;
-    protected array $paymentMethods  = [\Rcarreirao\Intereasyapi\Enums\BilletPaymentMethodsEnum::PAYMENT_METHOD_BILLET,\Rcarreirao\Intereasyapi\Enums\BilletPaymentMethodsEnum::PAYMENT_METHOD_PIX];
+    protected array $paymentMethods  = [\Rcarreirao\Intereasyapi\Enums\BilletPaymentMethodsEnum::PAYMENT_METHOD_BILLET];
     protected ?PayloadBilletPayer $billetPayer      = null;
     protected ?PayloadBilletMessage $billetMessage  = null;
     protected ?PayloadBilletDiscount $billetDiscount= null;
