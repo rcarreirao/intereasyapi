@@ -59,8 +59,10 @@ class Billet extends Api implements ConsumesBilletEndpoints
         throw_if(!$this->checkOauthToken()->isValidToken(),
             InterbankingException::tokenNotLoaded()
         );
-
-        return $this->request()->get($endpoint);
+        $response = $this->request()->get($endpoint);
+        $this->processedResponse->setResponse($response);
+        $this->processedResponse->processResponse();
+        return $this->processedResponse;
     }
 
     /**
